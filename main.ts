@@ -143,6 +143,8 @@ const bot = {
         const weightRoom = Number(state.weightRoom(cand.symbol));
         notional = Math.min(notional, weightRoom * 0.98);
         if (notional < 50_000_000) continue; // $50 in micro-USDC
+        const impact = state.impactBps(cand.symbol, BigInt(Math.floor(notional)));
+        if (impact !== null && impact > 30n) continue; // thin pool: skip
         orders.push({
           side: 'buy',
           symbol: cand.symbol,
